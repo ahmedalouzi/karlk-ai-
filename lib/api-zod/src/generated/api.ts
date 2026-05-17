@@ -32,11 +32,29 @@ export const AnalyzePostBody = zod.object({
 export const analyzePostResponseTrustScoreMin = 0;
 export const analyzePostResponseTrustScoreMax = 100;
 
+export const analyzePostResponseScoreBreakdownSourceCredibilityMin = 0;
+export const analyzePostResponseScoreBreakdownSourceCredibilityMax = 35;
+
+export const analyzePostResponseScoreBreakdownEmotionalManipulationMin = 0;
+export const analyzePostResponseScoreBreakdownEmotionalManipulationMax = 25;
+
+export const analyzePostResponseScoreBreakdownClaimVerifiabilityMin = 0;
+export const analyzePostResponseScoreBreakdownClaimVerifiabilityMax = 25;
+
+export const analyzePostResponseScoreBreakdownViralPatternMin = 0;
+export const analyzePostResponseScoreBreakdownViralPatternMax = 15;
+
 
 
 export const AnalyzePostResponse = zod.object({
   "verdict": zod.enum(['DOĞRU', 'YANLIŞ', 'ŞÜPHELİ']).describe('The verdict on the post\'s truthfulness'),
   "trustScore": zod.number().min(analyzePostResponseTrustScoreMin).max(analyzePostResponseTrustScoreMax).describe('Trust score from 0 to 100'),
+  "scoreBreakdown": zod.object({
+  "sourceCredibility": zod.number().min(analyzePostResponseScoreBreakdownSourceCredibilityMin).max(analyzePostResponseScoreBreakdownSourceCredibilityMax).describe('Source credibility score out of 35'),
+  "emotionalManipulation": zod.number().min(analyzePostResponseScoreBreakdownEmotionalManipulationMin).max(analyzePostResponseScoreBreakdownEmotionalManipulationMax).describe('Emotional manipulation penalty out of 25 (lower = more manipulation detected)'),
+  "claimVerifiability": zod.number().min(analyzePostResponseScoreBreakdownClaimVerifiabilityMin).max(analyzePostResponseScoreBreakdownClaimVerifiabilityMax).describe('Claim verifiability score out of 25'),
+  "viralPattern": zod.number().min(analyzePostResponseScoreBreakdownViralPatternMin).max(analyzePostResponseScoreBreakdownViralPatternMax).describe('Viral misinformation pattern penalty out of 15 (lower = more patterns detected)')
+}),
   "explanation": zod.string().describe('Turkish explanation of the verdict'),
   "sources": zod.array(zod.string()).describe('List of sources used for fact-checking'),
   "category": zod.enum(['Sağlık', 'Siyaset', 'Ekonomi', 'Teknoloji', 'Diğer']).describe('Category of the post'),

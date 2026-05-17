@@ -22,6 +22,33 @@ export interface PostInput {
   url?: string | null;
 }
 
+export interface ScoreBreakdown {
+  /**
+     * Source credibility score out of 35
+     * @minimum 0
+     * @maximum 35
+     */
+  sourceCredibility: number;
+  /**
+     * Emotional manipulation penalty out of 25 (lower = more manipulation detected)
+     * @minimum 0
+     * @maximum 25
+     */
+  emotionalManipulation: number;
+  /**
+     * Claim verifiability score out of 25
+     * @minimum 0
+     * @maximum 25
+     */
+  claimVerifiability: number;
+  /**
+     * Viral misinformation pattern penalty out of 15 (lower = more patterns detected)
+     * @minimum 0
+     * @maximum 15
+     */
+  viralPattern: number;
+}
+
 /**
  * The verdict on the post's truthfulness
  */
@@ -57,6 +84,7 @@ export interface AnalysisResult {
      * @maximum 100
      */
   trustScore: number;
+  scoreBreakdown: ScoreBreakdown;
   /** Turkish explanation of the verdict */
   explanation: string;
   /** List of sources used for fact-checking */

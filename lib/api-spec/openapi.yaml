@@ -78,11 +78,40 @@ components:
         url:
           type: ["string", "null"]
           description: Optional URL of the post
+    ScoreBreakdown:
+      type: object
+      required:
+        - sourceCredibility
+        - emotionalManipulation
+        - claimVerifiability
+        - viralPattern
+      properties:
+        sourceCredibility:
+          type: integer
+          minimum: 0
+          maximum: 35
+          description: Source credibility score out of 35
+        emotionalManipulation:
+          type: integer
+          minimum: 0
+          maximum: 25
+          description: Emotional manipulation penalty out of 25 (lower = more manipulation detected)
+        claimVerifiability:
+          type: integer
+          minimum: 0
+          maximum: 25
+          description: Claim verifiability score out of 25
+        viralPattern:
+          type: integer
+          minimum: 0
+          maximum: 15
+          description: Viral misinformation pattern penalty out of 15 (lower = more patterns detected)
     AnalysisResult:
       type: object
       required:
         - verdict
         - trustScore
+        - scoreBreakdown
         - explanation
         - sources
         - category
@@ -99,6 +128,8 @@ components:
           minimum: 0
           maximum: 100
           description: Trust score from 0 to 100
+        scoreBreakdown:
+          $ref: "#/components/schemas/ScoreBreakdown"
         explanation:
           type: string
           description: Turkish explanation of the verdict

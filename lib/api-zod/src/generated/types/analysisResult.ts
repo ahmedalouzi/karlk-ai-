@@ -7,6 +7,7 @@
  */
 import type { AnalysisResultCategory } from './analysisResultCategory';
 import type { AnalysisResultVerdict } from './analysisResultVerdict';
+import type { ScoreBreakdown } from './scoreBreakdown';
 
 export interface AnalysisResult {
   /** The verdict on the post's truthfulness */
@@ -17,6 +18,7 @@ export interface AnalysisResult {
      * @maximum 100
      */
   trustScore: number;
+  scoreBreakdown: ScoreBreakdown;
   /** Turkish explanation of the verdict */
   explanation: string;
   /** List of sources used for fact-checking */

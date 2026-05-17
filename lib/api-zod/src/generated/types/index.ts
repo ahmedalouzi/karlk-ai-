@@ -12,3 +12,4 @@ export * from './analysisResultVerdict';
 export * from './errorResponse';
 export * from './healthStatus';
 export * from './postInput';
+export * from './scoreBreakdown';

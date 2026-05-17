@@ -1,5 +1,5 @@
 import { ShieldCheck, X } from "lucide-react";
-import type { AnalysisResult } from "@workspace/api-client-react/src/generated/api.schemas";
+import type { AnalysisResult } from "@workspace/api-client-react";
 import { Button } from "./ui/button";
 
 interface ShareCardProps {
@@ -12,7 +12,7 @@ export function ShareCard({ result, onClose }: ShareCardProps) {
     switch (result.verdict) {
       case "DOĞRU": return "text-[#22c55e]";
       case "YANLIŞ": return "text-[#ef4444]";
-      case "ŞÜPHELİ": return "text-[#eab308]";
+      default: return "text-[#eab308]";
     }
   };
 

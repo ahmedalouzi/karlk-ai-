@@ -1,4 +1,4 @@
-import { AnalysisResultVerdict } from "@workspace/api-client-react/src/generated/api.schemas";
+import { AnalysisResultVerdict } from "@workspace/api-client-react";
 
 export interface SavedItem {
   id: number;
