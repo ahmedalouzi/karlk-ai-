@@ -1,0 +1,176 @@
+Build a full-stack web app called "TrustFeed" - an AI-powered Instagram post fact-checker and blocker.
+
+## Tech Stack
+- Backend: Node.js + Express (port 3001)
+- Frontend: React + Vite + Tailwind CSS
+- AI: Anthropic Claude API (claude-sonnet-4-6)
+- Storage: localStorage (no database needed)
+
+## Project Structure
+trustfeed/
+├── backend/
+│   ├── package.json
+│   ├── server.js
+│   └── .env
+├── frontend/
+│   ├── package.json
+│   ├── vite.config.js
+│   ├── tailwind.config.js
+│   ├── postcss.config.js
+│   ├── index.html
+│   └── src/
+│       ├── main.jsx
+│       ├── App.jsx
+│       ├── index.css
+│       └── components/
+│           ├── InputPanel.jsx
+│           ├── ResultCard.jsx
+│           ├── BlockList.jsx
+│           └── ShareCard.jsx
+
+---
+
+## Backend (server.js)
+
+Express server with CORS enabled. One main endpoint:
+
+POST /api/analyze
+- Accepts: { text: string, url: string (optional) }
+- Calls Claude API with web search tool enabled
+- Claude analyzes the post and returns JSON with this exact structure:
+{
+  "verdict": "DOĞRU" | "YANLIŞ" | "ŞÜPHELİ",
+  "trustScore": 0-100,
+  "explanation": "2-3 sentence Turkish explanation",
+  "sources": ["source1", "source2"],
+  "category": "Sağlık" | "Siyaset" | "Ekonomi" | "Teknoloji" | "Diğer",
+  "shouldBlock": true | false,
+  "manipulationSignals": ["signal1", "signal2"],
+  "recommendation": "Turkish recommendation for the user"
+}
+
+Claude system prompt: "Sen bir sosyal medya doğrulama uzmanısın. Verilen içeriği analiz et ve SADECE JSON formatında yanıt ver. Web search kullanarak kaynakları doğrula. Türkçe yanıt ver."
+
+Also add:
+GET /api/health → returns { status: "ok" }
+
+Backend package.json dependencies:
+- @anthropic-ai/sdk
+- express
+- cors  
+- dotenv
+
+Use ES modules (type: "module").
+Add nodemon as devDependency.
+
+---
+
+## Frontend
+
+### App.jsx
+3 pages/views controlled by state (no router needed):
+1. "home" - InputPanel
+2. "result" - ResultCard  
+3. "blocklist" - BlockList
+
+Header with:
+- Logo: "TrustFeed" with shield icon
+- Navigation: "Analiz Et" | "Engel Listesi" buttons
+- Dark background (#0a0a0a)
+
+### InputPanel.jsx
+Dark themed UI with:
+- Large title: "Sahte haberi 3 saniyede yakala"
+- Subtitle: "Instagram postu yapıştır, AI analiz etsin"
+- Big textarea (placeholder: "Post metnini buraya yapıştırın... veya URL girin")
+- "Analiz Et" button (purple gradient)
+- "Örnek Yükle" button that loads a sample fake news text
+- Loading state with spinner and "AI analiz ediyor..." text
+- Sample fake post to load: "ACİL! Limon suyu içmek koronavirüsü %100 öldürüyor! Doktorlar bunu saklamaya çalışıyor! HERKESE DAĞITIN!!!"
+
+### ResultCard.jsx
+Shows analysis result with:
+- Big verdict badge: 
+  - DOĞRU = green background
+  - YANLIŞ = red background  
+  - ŞÜPHELİ = yellow background
+- Trust score as circular progress (0-100)
+- Explanation text
+- Sources list with link icons
+- Manipulation signals as warning tags
+- Recommendation box
+- Two action buttons:
+  1. "Engelle" button (red) - saves to localStorage blocklist
+  2. "Güvenli" button (green) - marks as safe
+- "Paylaşılabilir Kart Oluştur" button - shows ShareCard component
+- "Yeni Analiz" button to go back
+
+localStorage save format for blocked items:
+{
+  id: Date.now(),
+  text: post text (first 100 chars),
+  verdict: verdict,
+  trustScore: score,
+  date: new Date().toISOString(),
+  blocked: true/false
+}
+Key: "trustfeed_items"
+
+### ShareCard.jsx
+A beautiful card designed to be screenshotted and shared:
+- TrustFeed logo at top
+- Big colored verdict (DOĞRU/YANLIŞ/ŞÜPHELİ)
+- Trust score
+- Short explanation (max 100 chars)
+- "trustfeed.app ile doğrulandı" footer
+- White background, clean design
+- "Kapat" button
+
+### BlockList.jsx
+Dashboard showing saved items:
+- Title: "Engel Listesi"
+- Stats row: Total analyzed | Blocked | Safe
+- List of saved items as cards showing:
+  - First 80 chars of post text
+  - Verdict badge
+  - Trust score
+  - Date
+  - "Sil" button (removes from localStorage)
+- Empty state: "Henüz analiz yapılmadı" with illustration text
+- "Tümünü Temizle" button
+
+---
+
+## Styling
+- Dark theme throughout: background #0a0a0a, cards #111111, borders #222222
+- Text: white primary, #888 secondary
+- Accent colors:
+  - Purple: #8b5cf6 (primary actions)
+  - Green: #22c55e (safe/correct)
+  - Red: #ef4444 (blocked/false)
+  - Yellow: #eab308 (suspicious)
+- Tailwind CSS for all styling
+- Rounded corners, smooth transitions
+- Mobile responsive
+
+---
+
+## Environment
+Backend .env file:
+ANTHROPIC_API_KEY=your_key_here
+PORT=3001
+
+Frontend connects to backend at http://localhost:3001
+
+---
+
+## Important Notes
+1. Frontend runs on port 5173 (Vite default)
+2. Backend runs on port 3001
+3. CORS must allow localhost:5173
+4. All error states must be handled with user-friendly Turkish messages
+5. The app must work end-to-end: paste text → analyze → show result → block/save → view in blocklist
+6. Use async/await throughout
+7. Claude API call must include web_search tool for fact-checking
+
+Start by creating the backend first, test the /api/analyze endpoint, then build the frontend.

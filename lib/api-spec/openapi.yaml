@@ -3,13 +3,15 @@ info:
   # Do not change the title, if the title changes, the import paths will be broken
   title: Api
   version: 0.1.0
-  description: API specification
+  description: TrustFeed API - AI-powered Instagram post fact-checker
 servers:
   - url: /api
     description: Base API path
 tags:
   - name: health
     description: Health operations
+  - name: analyze
+    description: Post analysis operations
 paths:
   /healthz:
     get:
@@ -24,6 +26,37 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/HealthStatus"
+  /analyze:
+    post:
+      operationId: analyzePost
+      tags: [analyze]
+      summary: Analyze a social media post for misinformation
+      description: Uses Claude AI to fact-check and analyze the given post text
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/PostInput"
+      responses:
+        "200":
+          description: Analysis result
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AnalysisResult"
+        "400":
+          description: Bad request
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+        "500":
+          description: Server error
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
 components:
   schemas:
     HealthStatus:
@@ -33,4 +66,66 @@ components:
           type: string
       required:
         - status
-
+    PostInput:
+      type: object
+      required:
+        - text
+      properties:
+        text:
+          type: string
+          description: The post text to analyze
+          minLength: 1
+        url:
+          type: ["string", "null"]
+          description: Optional URL of the post
+    AnalysisResult:
+      type: object
+      required:
+        - verdict
+        - trustScore
+        - explanation
+        - sources
+        - category
+        - shouldBlock
+        - manipulationSignals
+        - recommendation
+      properties:
+        verdict:
+          type: string
+          enum: ["DOĞRU", "YANLIŞ", "ŞÜPHELİ"]
+          description: The verdict on the post's truthfulness
+        trustScore:
+          type: integer
+          minimum: 0
+          maximum: 100
+          description: Trust score from 0 to 100
+        explanation:
+          type: string
+          description: Turkish explanation of the verdict
+        sources:
+          type: array
+          items:
+            type: string
+          description: List of sources used for fact-checking
+        category:
+          type: string
+          enum: ["Sağlık", "Siyaset", "Ekonomi", "Teknoloji", "Diğer"]
+          description: Category of the post
+        shouldBlock:
+          type: boolean
+          description: Whether the post should be blocked
+        manipulationSignals:
+          type: array
+          items:
+            type: string
+          description: List of detected manipulation signals
+        recommendation:
+          type: string
+          description: Turkish recommendation for the user
+    ErrorResponse:
+      type: object
+      required:
+        - error
+      properties:
+        error:
+          type: string
