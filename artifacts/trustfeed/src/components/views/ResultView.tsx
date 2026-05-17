@@ -15,11 +15,13 @@ import {
   Brain,
   Flame,
   TrendingUp,
+  Download,
 } from "lucide-react";
 import type { AnalysisResult } from "@workspace/api-client-react";
 import { saveItem } from "@/lib/storage";
 import { useToast } from "@/hooks/use-toast";
 import { ShareCard } from "../ShareCard";
+import { PrintReport } from "../PrintReport";
 
 interface ResultViewProps {
   result: AnalysisResult;
@@ -104,15 +106,25 @@ export function ResultView({ result, postText, onNewAnalysis }: ResultViewProps)
 
   return (
     <div className="space-y-6 animate-in fade-in slide-in-from-bottom-4 duration-500">
-      <div className="flex items-center justify-between">
+      <div className="flex items-center justify-between flex-wrap gap-2">
         <Button variant="ghost" onClick={onNewAnalysis} className="text-muted-foreground" data-testid="button-new-analysis">
           <ArrowLeft className="w-4 h-4 mr-2" />
           Yeni Analiz
         </Button>
-        <Button variant="outline" onClick={() => setShowShare(true)} data-testid="button-share">
-          <Share2 className="w-4 h-4 mr-2" />
-          Paylaşılabilir Kart Oluştur
-        </Button>
+        <div className="flex items-center gap-2">
+          <Button
+            variant="outline"
+            onClick={() => window.print()}
+            data-testid="button-download-pdf"
+          >
+            <Download className="w-4 h-4 mr-2" />
+            Raporu İndir
+          </Button>
+          <Button variant="outline" onClick={() => setShowShare(true)} data-testid="button-share">
+            <Share2 className="w-4 h-4 mr-2" />
+            Paylaşılabilir Kart Oluştur
+          </Button>
+        </div>
       </div>
 
       <div className="grid md:grid-cols-[1fr_300px] gap-6">
@@ -296,6 +308,8 @@ export function ResultView({ result, postText, onNewAnalysis }: ResultViewProps)
       {showShare && (
         <ShareCard result={result} onClose={() => setShowShare(false)} />
       )}
+
+      <PrintReport result={result} postText={postText} />
     </div>
   );
 }

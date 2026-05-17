@@ -113,3 +113,185 @@
     @apply font-sans antialiased bg-background text-foreground;
   }
 }
+
+/* ── Print styles ─────────────────────────────────────── */
+@media print {
+  /* Hide everything, then reveal only .print-report and its children */
+  body * {
+    visibility: hidden !important;
+  }
+
+  .print-report,
+  .print-report * {
+    visibility: visible !important;
+  }
+
+  .print-report {
+    display: block !important;
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    background: #fff;
+    color: #111;
+    font-family: system-ui, sans-serif;
+    font-size: 12px;
+    padding: 2cm 2cm 1.5cm;
+    box-sizing: border-box;
+  }
+
+  /* Header */
+  .print-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-bottom: 12px;
+    border-bottom: 2px solid #7c3aed;
+    margin-bottom: 20px;
+  }
+  .print-logo {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .print-logo-text {
+    font-size: 18px;
+    font-weight: 800;
+    color: #7c3aed;
+    letter-spacing: -0.5px;
+  }
+  .print-title {
+    font-size: 13px;
+    color: #6b7280;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+
+  /* Verdict hero */
+  .print-verdict-box {
+    border: 2px solid;
+    border-radius: 8px;
+    padding: 16px 24px;
+    margin-bottom: 20px;
+    text-align: center;
+  }
+  .print-verdict-label {
+    font-size: 9px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: #9ca3af;
+    margin-bottom: 4px;
+  }
+  .print-verdict {
+    font-size: 36px;
+    font-weight: 900;
+    letter-spacing: -1px;
+    line-height: 1;
+  }
+  .print-category {
+    font-size: 11px;
+    color: #6b7280;
+    margin-top: 6px;
+  }
+
+  /* Sections */
+  .print-section {
+    margin-bottom: 16px;
+    page-break-inside: avoid;
+  }
+  .print-section-title {
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.07em;
+    color: #374151;
+    margin-bottom: 6px;
+    padding-bottom: 4px;
+    border-bottom: 1px solid #e5e7eb;
+  }
+  .print-post-text {
+    font-size: 12px;
+    color: #374151;
+    line-height: 1.6;
+    padding: 10px 14px;
+    background: #f9fafb;
+    border-radius: 6px;
+    border-left: 3px solid #7c3aed;
+    font-style: italic;
+    word-break: break-word;
+  }
+  .print-explanation {
+    font-size: 12px;
+    color: #374151;
+    line-height: 1.6;
+  }
+
+  /* Score table */
+  .print-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 11px;
+  }
+  .print-table th {
+    text-align: left;
+    padding: 6px 8px;
+    background: #f3f4f6;
+    color: #374151;
+    font-weight: 600;
+    border: 1px solid #e5e7eb;
+  }
+  .print-table td {
+    padding: 6px 8px;
+    border: 1px solid #e5e7eb;
+    color: #374151;
+  }
+  .print-table-total td {
+    font-weight: 700;
+    background: #f9fafb;
+  }
+  .print-score-value {
+    font-weight: 700;
+    text-align: center;
+    font-variant-numeric: tabular-nums;
+  }
+  .print-score-max {
+    text-align: center;
+    color: #9ca3af;
+  }
+  .print-score-pct {
+    text-align: center;
+    font-weight: 600;
+  }
+
+  /* Lists */
+  .print-list {
+    margin: 0;
+    padding-left: 18px;
+    color: #374151;
+    line-height: 1.7;
+  }
+  .print-list li {
+    font-size: 11px;
+  }
+
+  /* Footer */
+  .print-footer {
+    position: fixed;
+    bottom: 1cm;
+    left: 2cm;
+    right: 2cm;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 9px;
+    color: #9ca3af;
+    border-top: 1px solid #e5e7eb;
+    padding-top: 8px;
+  }
+  .print-footer-brand {
+    font-weight: 600;
+    color: #7c3aed;
+  }
+}
