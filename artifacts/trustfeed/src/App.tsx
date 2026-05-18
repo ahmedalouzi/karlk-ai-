@@ -1,54 +1,58 @@
 import { useState } from "react";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { Toaster } from "@/components/ui/toaster";
-import { Header } from "./components/Header";
-import { HomeView } from "./components/views/HomeView";
-import { ResultView } from "./components/views/ResultView";
-import { BlockListView } from "./components/views/BlockListView";
-import { ImpactView } from "./components/views/ImpactView";
+import { ComposerView } from "./components/views/ComposerView";
+import { GateView } from "./components/views/GateView";
+import { SuccessView } from "./components/views/SuccessView";
 import type { AnalysisResult } from "@workspace/api-client-react";
 
 const queryClient = new QueryClient();
 
-export type AppView = "home" | "result" | "blocklist" | "etki";
+type AppView = "composer" | "gate" | "success";
 
 function MainApp() {
-  const [view, setView] = useState<AppView>("home");
+  const [view, setView] = useState<AppView>("composer");
   const [analysisResult, setAnalysisResult] = useState<AnalysisResult | null>(null);
-  const [analyzedText, setAnalyzedText] = useState("");
+  const [postText, setPostText] = useState("");
+  const [imageUrl, setImageUrl] = useState<string | undefined>(undefined);
 
-  const handleAnalysisSuccess = (result: AnalysisResult, text: string) => {
+  const handleAnalysisDone = (result: AnalysisResult, text: string, img?: string) => {
     setAnalysisResult(result);
-    setAnalyzedText(text);
-    setView("result");
+    setPostText(text);
+    setImageUrl(img);
+    setView("gate");
+  };
+
+  const handlePublish = () => {
+    setView("success");
+  };
+
+  const handleNewPost = () => {
+    setAnalysisResult(null);
+    setPostText("");
+    setImageUrl(undefined);
+    setView("composer");
   };
 
   return (
-    <div className="min-h-screen bg-background text-foreground flex flex-col">
-      <Header currentView={view} setView={setView} />
-
-      <main className="flex-1 container mx-auto px-4 py-8 max-w-4xl">
-        {view === "home" && (
-          <HomeView onSuccess={handleAnalysisSuccess} />
-        )}
-
-        {view === "result" && analysisResult && (
-          <ResultView
-            result={analysisResult}
-            postText={analyzedText}
-            onNewAnalysis={() => setView("home")}
-          />
-        )}
-
-        {view === "blocklist" && (
-          <BlockListView />
-        )}
-
-        {view === "etki" && (
-          <ImpactView />
-        )}
-      </main>
-    </div>
+    <>
+      {view === "composer" && (
+        <ComposerView onAnalysisResult={handleAnalysisDone} />
+      )}
+      {view === "gate" && analysisResult && (
+        <GateView
+          result={analysisResult}
+          postText={postText}
+          imageUrl={imageUrl}
+          onEdit={() => setView("composer")}
+          onPublish={handlePublish}
+        />
+      )}
+      {view === "success" && (
+        <SuccessView onNewPost={handleNewPost} />
+      )}
+      <Toaster />
+    </>
   );
 }
 
@@ -56,7 +60,6 @@ function App() {
   return (
     <QueryClientProvider client={queryClient}>
       <MainApp />
-      <Toaster />
     </QueryClientProvider>
   );
 }

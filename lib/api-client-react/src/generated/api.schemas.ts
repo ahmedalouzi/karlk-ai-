@@ -20,6 +20,11 @@ export interface PostInput {
      * @nullable
      */
   url?: string | null;
+  /**
+     * Optional base64 image data of the post
+     * @nullable
+     */
+  image?: string | null;
 }
 
 export interface ScoreBreakdown {

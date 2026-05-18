@@ -26,7 +26,8 @@ export const HealthCheckResponse = zod.object({
 
 export const AnalyzePostBody = zod.object({
   "text": zod.string().min(1).describe('The post text to analyze'),
-  "url": zod.string().nullish().describe('Optional URL of the post')
+  "url": zod.string().nullish().describe('Optional URL of the post'),
+  "image": zod.string().nullish().describe('Optional base64 image data')
 })
 
 export const analyzePostResponseTrustScoreMin = 0;

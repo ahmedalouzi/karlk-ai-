@@ -6,10 +6,10 @@ interface PrintReportProps {
 }
 
 const SCORE_FACTORS = [
-  { key: "sourceCredibility" as const, label: "Kaynak Güvenilirliği", max: 35 },
-  { key: "emotionalManipulation" as const, label: "Duygusal Dil (Manipülasyon Yokluğu)", max: 25 },
-  { key: "claimVerifiability" as const, label: "İddia Doğrulanabilirliği", max: 25 },
-  { key: "viralPattern" as const, label: "Viral Kalıp Tespiti (Kalıp Yokluğu)", max: 15 },
+  { key: "sourceCredibility" as const, label: "Kaynak Çeşitliliği & Güvenilirlik", max: 35 },
+  { key: "emotionalManipulation" as const, label: "Medya Taraflılığı & Algı Analizi", max: 25 },
+  { key: "claimVerifiability" as const, label: "Bilgi Tutarlılığı (Çapraz Konsensüs)", max: 25 },
+  { key: "viralPattern" as const, label: "Yayılma & Manipülasyon Sinyalleri", max: 15 },
 ];
 
 function getVerdictColor(verdict: string) {
@@ -39,7 +39,7 @@ export function PrintReport({ result, postText }: PrintReportProps) {
             <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
             <path d="m9 12 2 2 4-4"/>
           </svg>
-          <span className="print-logo-text">TrustFeed</span>
+          <span className="print-logo-text">Rood AI</span>
         </div>
         <div className="print-title">Doğrulama Raporu</div>
       </div>
@@ -133,7 +133,7 @@ export function PrintReport({ result, postText }: PrintReportProps) {
       {/* Footer */}
       <div className="print-footer">
         <div>Oluşturulma Tarihi: {timestamp}</div>
-        <div className="print-footer-brand">TrustFeed ile doğrulandı — trustfeed.app</div>
+        <div className="print-footer-brand">Rood AI ile doğrulandı — rood.ai</div>
       </div>
     </div>
   );

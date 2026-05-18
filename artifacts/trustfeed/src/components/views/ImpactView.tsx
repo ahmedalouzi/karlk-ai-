@@ -130,7 +130,7 @@ export function ImpactView() {
           Dezenformasyona karşı birlikte güçlüyüz
         </p>
         <p className="text-sm text-muted-foreground leading-relaxed">
-          TrustFeed'in analiz ettiği her içerik, sosyal medyada yanlış bilginin yayılmasını
+          Rood AI'ın analiz ettiği her içerik, sosyal medyada yanlış bilginin yayılmasını
           önlemeye katkı sağlar. Şeffaf algoritmamız sayesinde kararlar kör bir kara kutu değil,
           4 faktörle ölçülen nesnel bir değerlendirmedir.
         </p>

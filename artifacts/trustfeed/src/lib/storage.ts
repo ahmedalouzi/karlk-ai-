@@ -9,7 +9,7 @@ export interface SavedItem {
   blocked: boolean;
 }
 
-const STORAGE_KEY = "trustfeed_items";
+const STORAGE_KEY = "roodai_items";
 
 export const getSavedItems = (): SavedItem[] => {
   const data = localStorage.getItem(STORAGE_KEY);

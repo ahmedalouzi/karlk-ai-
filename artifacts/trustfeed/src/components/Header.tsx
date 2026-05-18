@@ -17,7 +17,7 @@ export function Header({ currentView, setView }: HeaderProps) {
           data-testid="logo"
         >
           <ShieldCheck className="w-6 h-6 text-primary" />
-          <span className="font-bold text-lg tracking-tight">TrustFeed</span>
+          <span className="font-bold text-lg tracking-tight">Rood AI</span>
         </div>
         <nav className="flex items-center gap-1">
           <Button

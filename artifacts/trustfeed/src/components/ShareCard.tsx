@@ -32,7 +32,7 @@ export function ShareCard({ result, onClose }: ShareCardProps) {
         <div className="bg-white text-black rounded-2xl overflow-hidden shadow-2xl">
           <div className="bg-[#111111] text-white p-4 flex items-center justify-center gap-2">
             <ShieldCheck className="w-5 h-5 text-[#8b5cf6]" />
-            <span className="font-bold tracking-tight">TrustFeed</span>
+            <span className="font-bold tracking-tight">Rood AI</span>
           </div>
           
           <div className="p-8 space-y-6 text-center">
@@ -56,7 +56,7 @@ export function ShareCard({ result, onClose }: ShareCardProps) {
           </div>
 
           <div className="bg-gray-100 p-3 text-center text-xs font-medium text-gray-500 uppercase tracking-wider border-t border-gray-200">
-            trustfeed.app ile doğrulandı
+            rood.ai ile doğrulandı
           </div>
         </div>
         
